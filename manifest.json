@@ -1,0 +1,9 @@
+{
+  "name": "EchoRead — Comportamento Humano & Vida",
+  "short_name": "EchoRead",
+  "description": "Estúdio interativo de leitura e listening em inglês sobre psicologia, hábitos e mudanças de vida.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F8F5EE",
+  "theme_color": "#0F766E"
+}

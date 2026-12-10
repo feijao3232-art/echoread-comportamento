@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EchoRead — Comportamento Humano &amp; Mudanças de Vida</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0F766E" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="min-h-screen antialiased">
+  <audio id="studioAudio" preload="auto"></audio>
+
+  <header class="sticky top-0 z-30 backdrop-blur-md border-b" style="background-color: color-mix(in srgb, var(--bg-card) 88%, transparent); border-color: var(--border-color);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-white shadow-sm" style="background: linear-gradient(135deg, #0F766E, #14B8A6);">
+          <i data-lucide="headphones" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="font-extrabold text-lg tracking-tight truncate">EchoRead</h1>
+            <span class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full" style="background-color: var(--accent-soft); color: var(--accent-text);">
+              <span class="w-1.5 h-1.5 rounded-full animate-pulse" style="background-color: var(--accent);"></span>
+              Comportamento &amp; Vida
+            </span>
+          </div>
+          <p class="text-xs text-muted truncate">Leitura e listening em inglês sobre psicologia, hábitos e mudanças de vida</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="openSrsModalBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-semibold surface-subtle hover:opacity-85 transition" title="Caderno SRS &amp; Anki/Obsidian">
+          <i data-lucide="layers" class="w-4 h-4" style="color: var(--accent);"></i>
+          <span class="hidden md:inline">Caderno SRS</span>
+          <span id="srsCountPill" class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold" style="background-color: var(--accent-soft); color: var(--accent-text);">0</span>
+        </button>
+
+        <button id="openHostModalBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-semibold surface-subtle hover:opacity-85 transition" title="Opções de hospedagem gratuita">
+          <i data-lucide="globe" class="w-4 h-4" style="color: var(--accent);"></i>
+          <span class="hidden md:inline">Publicar Grátis</span>
+        </button>
+
+        <button id="openCustomModalBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-white transition hover:opacity-90" style="background-color: var(--accent);">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span>Meu Texto</span>
+        </button>
+
+        <button id="themeToggleBtn" type="button" class="p-2.5 rounded-xl surface-subtle hover:opacity-80 transition" title="Alternar tema claro/escuro" aria-label="Alternar tema">
+          <i id="themeIcon" data-lucide="moon" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-5 lg:py-7">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <section class="lg:col-span-8 space-y-5 min-w-0">
+        <article class="surface-card rounded-2xl overflow-hidden shadow-sm">
+          <div class="relative aspect-[16/9] max-h-72 w-full overflow-hidden bg-slate-900">
+            <img id="articleImage" src="" alt="Ilustração editorial" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/60 to-slate-950/15"></div>
+            <div class="absolute top-3 left-3 flex flex-wrap items-center gap-2">
+              <span id="articleCategory" class="px-2.5 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-white/95 text-slate-900 shadow-sm"></span>
+              <span id="articleLevel" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-teal-600 text-white shadow-sm"></span>
+            </div>
+            <div class="absolute bottom-0 inset-x-0 p-4 sm:p-6 text-white">
+              <h2 id="articleTitle" class="font-editorial text-xl sm:text-3xl font-semibold leading-tight"></h2>
+              <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-200">
+                <span id="articleSourceText"></span>
+                <span id="articleWordCount"></span>
+                <a id="articleSourceLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 underline decoration-teal-300 hover:text-teal-200">
+                  <span>Ler estudo original</span>
+                  <i data-lucide="external-link" class="w-3 h-3"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="h-1.5 w-full bg-slate-200/60 dark:bg-slate-800 overflow-hidden">
+            <div id="readingProgressBar" class="h-full transition-all duration-100" style="width: 0%; background: linear-gradient(90deg, #0F766E, #F59E0B);"></div>
+          </div>
+
+          <div class="p-4 sm:p-5 border-b space-y-4" style="background-color: var(--bg-control); border-color: var(--border-color);">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <button id="prevSentenceBtn" type="button" class="p-2.5 rounded-xl surface-subtle hover:opacity-80 transition" title="Frase anterior">
+                  <i data-lucide="skip-back" class="w-4 h-4"></i>
+                </button>
+                <button id="playPauseBtn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-white shadow-sm transition hover:opacity-90" style="background-color: var(--accent);">
+                  <i id="playPauseIcon" data-lucide="play" class="w-4 h-4"></i>
+                  <span id="playPauseLabel">Ouvir</span>
+                </button>
+                <button id="stopBtn" type="button" class="p-2.5 rounded-xl surface-subtle hover:opacity-80 transition" title="Parar">
+                  <i data-lucide="square" class="w-4 h-4"></i>
+                </button>
+                <button id="nextSentenceBtn" type="button" class="p-2.5 rounded-xl surface-subtle hover:opacity-80 transition" title="Próxima frase">
+                  <i data-lucide="skip-forward" class="w-4 h-4"></i>
+                </button>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5">
+                <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl surface-subtle">
+                  <i data-lucide="gauge" class="w-3.5 h-3.5 text-muted"></i>
+                  <input id="rateSlider" type="range" min="0.65" max="1.4" step="0.05" value="1.0" class="w-20 cursor-pointer" aria-label="Velocidade" />
+                  <span id="rateLabel" class="text-xs font-bold w-10 text-right">1.00x</span>
+                </div>
+                <select id="voiceSelect" class="px-3 py-2 rounded-xl surface-subtle text-xs font-medium max-w-[180px] truncate" aria-label="Voz em inglês">
+                  <option value="">Voz Inglês (Auto)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t" style="border-color: var(--border-color);">
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="blindModeBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold surface-subtle transition hover:opacity-85">
+                  <i data-lucide="eye-off" class="w-3.5 h-3.5"></i>
+                  <span>Modo Ouvido</span>
+                </button>
+                <button id="dictationModeBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold surface-subtle transition hover:opacity-85">
+                  <i data-lucide="keyboard" class="w-3.5 h-3.5"></i>
+                  <span>Modo Ditado</span>
+                </button>
+                <button id="shadowingToggleBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold surface-subtle transition hover:opacity-85">
+                  <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+                  <span>Shadowing</span>
+                </button>
+                <button id="loopSentenceBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold surface-subtle transition hover:opacity-85">
+                  <i data-lucide="repeat" class="w-3.5 h-3.5"></i>
+                  <span>Repetir Frase</span>
+                </button>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <span id="livePositionBadge" class="text-xs font-medium text-muted">Frase 1 / 1</span>
+                <div class="flex items-center rounded-lg surface-subtle overflow-hidden">
+                  <button id="fontDecBtn" type="button" class="px-2.5 py-1 text-xs font-bold hover:opacity-75">A-</button>
+                  <button id="fontIncBtn" type="button" class="px-2.5 py-1 text-xs font-bold border-l hover:opacity-75" style="border-color: var(--border-color);">A+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-5 sm:p-8">
+            <div id="dictationBar" class="hidden mb-4 p-3 rounded-xl surface-subtle flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 text-xs font-semibold">
+                <i data-lucide="keyboard" class="w-4 h-4" style="color: var(--accent);"></i>
+                <span>Modo Ditado:</span>
+                <span id="dictationScoreBadge" class="px-2 py-0.5 rounded-full font-bold" style="background-color: var(--accent-soft); color: var(--accent-text);">0 / 0</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="dictationRevealBtn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold surface-card">Revelar</button>
+                <button id="dictationResetBtn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold surface-card">Limpar</button>
+              </div>
+            </div>
+
+            <div id="shadowingPanel" class="hidden mb-4 p-3.5 rounded-xl surface-subtle space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold flex items-center gap-1.5"><i data-lucide="mic" class="w-4 h-4" style="color: var(--accent);"></i> Treino de Shadowing (Local)</span>
+                <span id="shadowingStatus" class="text-[11px] font-semibold text-muted">Pronto para gravar</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="recordVoiceBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-white" style="background-color: var(--accent);">
+                  <span id="recordVoiceLabel">Gravar Minha Voz</span>
+                </button>
+                <button id="playMyVoiceBtn" type="button" disabled class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold surface-card disabled:opacity-40">Ouvir Minha Gravação</button>
+                <button id="playRefSentenceBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold surface-card">Comparar com Narrador</button>
+              </div>
+              <audio id="shadowingAudio" class="hidden"></audio>
+            </div>
+
+            <div id="readerContainer" class="font-editorial space-y-5 leading-relaxed select-text" style="font-size: 20px;"></div>
+
+            <div class="mt-7 pt-5 border-t flex flex-wrap items-center justify-between gap-3" style="border-color: var(--border-color);">
+              <p class="text-xs text-muted">Clique em qualquer frase ou palavra para ouvir a pronúncia em inglês.</p>
+              <button id="markCompleteBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition surface-subtle">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                <span id="markCompleteLabel">Marcar como lida</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <section id="quizSection" class="surface-card rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-bold text-sm flex items-center gap-2">
+              <i data-lucide="help-circle" class="w-4 h-4" style="color: var(--accent);"></i>
+              <span>Listening Check</span>
+            </h3>
+            <span id="quizScorePill" class="text-xs font-bold px-2.5 py-1 rounded-full surface-subtle">0 / 2</span>
+          </div>
+          <div id="quizContainer" class="space-y-4"></div>
+        </section>
+      </section>
+
+      <aside class="lg:col-span-4 space-y-5">
+        <div class="surface-card rounded-2xl p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-bold text-sm flex items-center gap-2">
+              <i data-lucide="flame" class="w-4 h-4 text-amber-500"></i>
+              <span>Seu Treino de Hoje</span>
+            </h3>
+            <span id="streakBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">0% concluído</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="p-2.5 rounded-xl surface-subtle">
+              <div id="statArticlesDone" class="text-lg font-extrabold" style="color: var(--accent);">0/4</div>
+              <div class="text-[11px] text-muted">Textos</div>
+            </div>
+            <div class="p-2.5 rounded-xl surface-subtle">
+              <div id="statWordsHeard" class="text-lg font-extrabold" style="color: var(--accent);">0</div>
+              <div class="text-[11px] text-muted">Frases</div>
+            </div>
+            <div class="p-2.5 rounded-xl surface-subtle">
+              <div id="statQuizHits" class="text-lg font-extrabold" style="color: var(--accent);">0</div>
+              <div class="text-[11px] text-muted">Acertos</div>
+            </div>
+          </div>
+
+          <div class="mt-3.5 pt-3 border-t space-y-2" style="border-color: var(--border-color);">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="font-bold text-muted">Mapa de Constância (28 dias)</span>
+              <span id="activeDaysLabel" class="font-bold" style="color: var(--accent-text);">0 dias ativos</span>
+            </div>
+            <div id="consistencyGrid" class="grid gap-1" style="grid-template-columns: repeat(14, minmax(0, 1fr));"></div>
+            <div class="flex flex-wrap items-center gap-1.5 pt-1.5">
+              <button id="exportJsonBtn" type="button" class="flex-1 inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg text-[11px] font-semibold surface-subtle">Backup JSON</button>
+              <label for="importJsonInput" class="flex-1 inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg text-[11px] font-semibold surface-subtle cursor-pointer">
+                <span>Importar</span>
+                <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+              </label>
+              <button id="quickObsidianBtn" type="button" class="flex-1 inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg text-[11px] font-semibold surface-subtle">Obsidian</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="surface-card rounded-2xl p-4 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-sm flex items-center gap-2">
+              <i data-lucide="library" class="w-4 h-4" style="color: var(--accent);"></i>
+              <span>Biblioteca de Leitura</span>
+            </h3>
+            <span id="feedCountBadge" class="text-xs font-semibold text-muted">4 textos</span>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl surface-subtle">
+            <button id="filterAllBtn" type="button" class="py-1.5 rounded-lg text-xs font-bold transition">Todos</button>
+            <button id="filterHabitsBtn" type="button" class="py-1.5 rounded-lg text-xs font-bold transition">Hábitos &amp; Foco</button>
+            <button id="filterMindsetBtn" type="button" class="py-1.5 rounded-lg text-xs font-bold transition">Mudança de Vida</button>
+          </div>
+          <div id="newsFeedList" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-0.5"></div>
+        </div>
+
+        <div class="surface-card rounded-2xl p-4 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-sm flex items-center gap-2">
+              <i data-lucide="book-open-check" class="w-4 h-4" style="color: var(--accent);"></i>
+              <span>Vocabulário-Chave</span>
+            </h3>
+            <span class="text-[11px] text-muted">Clique para ouvir</span>
+          </div>
+          <div id="vocabList" class="space-y-2"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="srsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+    <div class="surface-card rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden max-h-[88vh] flex flex-col">
+      <div class="p-4 border-b flex items-center justify-between" style="border-color: var(--border-color);">
+        <h3 class="font-bold text-base">Caderno SRS — Revisão Espaçada</h3>
+        <button id="closeSrsModalBtn" type="button" class="p-1.5 rounded-lg surface-subtle"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="p-3 border-b flex flex-wrap items-center justify-between gap-2" style="border-color: var(--border-color); background-color: var(--bg-control);">
+        <button id="addAllCurrentVocabBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold text-white" style="background-color: var(--accent);">+ Adicionar 5 palavras deste texto</button>
+        <div class="flex items-center gap-2">
+          <button id="downloadAnkiCsvBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold surface-card">CSV (Anki)</button>
+          <button id="copyObsidianMdBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold surface-card">Obsidian (.md)</button>
+        </div>
+      </div>
+      <div id="srsBody" class="p-4 overflow-y-auto space-y-4 flex-1"></div>
+    </div>
+  </div>
+
+  <div id="hostModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+    <div class="surface-card rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden max-h-[88vh] flex flex-col">
+      <div class="p-4 border-b flex items-center justify-between" style="border-color: var(--border-color);">
+        <h3 class="font-bold text-base">Hospedagem 100% Gratuita (GitHub Pages &amp; Cloudflare Pages)</h3>
+        <button id="closeHostModalBtn" type="button" class="p-1.5 rounded-lg surface-subtle"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="p-3 border-b grid grid-cols-3 gap-1.5" style="border-color: var(--border-color); background-color: var(--bg-control);">
+        <button id="hostTabGithub" type="button" class="py-2 rounded-xl text-xs font-bold">GitHub Pages</button>
+        <button id="hostTabCloudflare" type="button" class="py-2 rounded-xl text-xs font-bold">Cloudflare Pages</button>
+        <button id="hostTabPwa" type="button" class="py-2 rounded-xl text-xs font-bold">PWA Offline</button>
+      </div>
+      <div id="hostModalContent" class="p-4 overflow-y-auto space-y-3 flex-1 text-sm"></div>
+      <div class="p-4 border-t flex justify-end" style="border-color: var(--border-color); background-color: var(--bg-control);">
+        <button id="copyHostCmdsBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold text-white" style="background-color: var(--accent);">Copiar comandos</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="customModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+    <div class="surface-card rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden">
+      <div class="p-4 border-b flex items-center justify-between" style="border-color: var(--border-color);">
+        <h3 class="font-bold text-base">Adicionar Meu Texto em Inglês</h3>
+        <button id="closeCustomModalBtn" type="button" class="p-1.5 rounded-lg surface-subtle"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="p-4 space-y-3">
+        <input id="customTitleInput" type="text" placeholder="Título do texto (ex.: Morning Routine)" class="w-full px-3.5 py-2 rounded-xl surface-subtle text-sm" />
+        <textarea id="customBodyInput" rows="6" placeholder="Cole aqui seu texto em inglês..." class="w-full px-3.5 py-2 rounded-xl surface-subtle text-sm"></textarea>
+        <div class="flex justify-end gap-2">
+          <button id="cancelCustomBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold surface-subtle">Cancelar</button>
+          <button id="saveCustomBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold text-white" style="background-color: var(--accent);">Adicionar &amp; Ouvir</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="studioToast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold text-white" style="background-color: var(--accent);"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+[
+  {
+    "id": "habits-66-days",
+    "type": "habits",
+    "title": "The 66-Day Truth About Building Lasting Habits",
+    "category": "Hábitos & Rotina • Psicologia",
+    "level": "B1/B2",
+    "sourceName": "University of Surrey / UCL (Dr. Phillippa Lally)",
+    "sourceUrl": "https://www.surrey.ac.uk/news/does-it-really-take-66-days-form-habit-we-asked-expert-dr-pippa-lally",
+    "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 960 540'><defs><linearGradient id='g1' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%230F766E'/><stop offset='55%25' stop-color='%23134E4A'/><stop offset='100%25' stop-color='%23F59E0B'/></linearGradient></defs><rect width='960' height='540' fill='url(%23g1)'/><circle cx='760' cy='140' r='160' fill='%23FEF3C7' fill-opacity='0.14'/><path d='M80 420 Q 260 320 440 340 T 880 150' fill='none' stroke='%23FDE68A' stroke-width='8' stroke-linecap='round' stroke-dasharray='14 14'/><circle cx='880' cy='150' r='16' fill='%23FDE047'/></svg>",
+    "audioSrc": "audio/habits-66-days.mp3",
+    "paragraphs": [
+      "For decades, popular advice claimed that 21 days was enough to build any new habit. However, a landmark study led by psychologist Phillippa Lally at University College London revealed that real behavior change takes much longer. Tracking 96 people over 12 weeks, researchers found that daily habits took an average of 66 days to feel automatic.",
+      "Even more importantly, the timeline varied widely from 18 to 254 days depending on how complex the routine was. Simple actions like drinking a glass of water at lunch became effortless quickly, while demanding exercise routines required months of steady repetition. Researchers also discovered that missing a single day did not ruin long-term progress.",
+      "This finding frees people from the perfectionist trap that makes them quit after one small slip. Lasting change depends on repeating a manageable action inside a stable daily context rather than relying on brief bursts of motivation. When you expect the process to take around ten weeks, showing up on difficult days becomes far more realistic."
+    ],
+    "vocab": [
+      {"word": "landmark", "pt": "marco / referência", "note": "Estudo histórico que mudou o entendimento sobre o tema"},
+      {"word": "effortless", "pt": "sem esforço", "note": "Ação que se torna natural e automática com o tempo"},
+      {"word": "slip", "pt": "deslize / falha pontual", "note": "Falhar um único dia sem abandonar o hábito"},
+      {"word": "manageable", "pt": "viável / administrável", "note": "Pequeno o suficiente para manter mesmo em dias ruins"},
+      {"word": "bursts", "pt": "picos / surtos breves", "note": "Explosões curtas de motivação que passam rápido"}
+    ],
+    "quiz": [
+      {
+        "question": "According to Phillippa Lally's UCL study, how long did it take on average for a daily habit to feel automatic?",
+        "options": ["66 days", "21 days", "7 days", "365 days"],
+        "correct": 0
+      },
+      {
+        "question": "What did the researchers discover about missing a single day while building a habit?",
+        "options": [
+          "It did not ruin long-term progress",
+          "It reset the habit back to day one",
+          "It doubled the time needed to form the habit",
+          "It only worked for complex exercise routines"
+        ],
+        "correct": 0
+      }
+    ]
+  },
+  {
+    "id": "fresh-start-effect",
+    "type": "mindset",
+    "title": "The Fresh Start Effect: Why New Beginnings Spark Action",
+    "category": "Mudança de Vida • Motivação",
+    "level": "B1/B2",
+    "sourceName": "Wharton School (Dai, Milkman & Riis)",
+    "sourceUrl": "https://faculty.wharton.upenn.edu/wp-content/uploads/2014/06/Dai_Fresh_Start_2014_Mgmt_Sci.pdf",
+    "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 960 540'><defs><linearGradient id='g2' x1='0' y1='0' x2='0' y2='1'><stop offset='0%25' stop-color='%23F59E0B'/><stop offset='55%25' stop-color='%230F766E'/><stop offset='100%25' stop-color='%230B1120'/></linearGradient></defs><rect width='960' height='540' fill='url(%23g2)'/><circle cx='660' cy='180' r='95' fill='%23FEF08A' fill-opacity='0.85'/><path d='M0 400 L260 260 L480 350 L740 230 L960 330 L960 540 L0 540 Z' fill='%230F172A' fill-opacity='0.65'/></svg>",
+    "audioSrc": "audio/fresh-start-effect.mp3",
+    "paragraphs": [
+      "Have you ever noticed why people suddenly feel motivated to change their lives on Monday mornings, birthdays, or the first day of a new year? Behavioral scientists Hengchen Dai, Katherine Milkman, and Jason Riis at the Wharton School named this powerful pattern the fresh start effect. Across three field studies, they found that gym visits, diet searches, and goal commitments consistently spike right after meaningful calendar landmarks.",
+      "These dates do not magically increase your willpower, yet they reshape how your mind separates your past from your future. A temporal landmark creates a clean psychological chapter, making old mistakes feel like they belong to an earlier version of yourself. That mental distance gives people permission to step back, look at the bigger picture, and reconnect with who they want to become.",
+      "Interestingly, the fresh start effect does not boost routine chores like answering emails or folding laundry. Instead, it specifically energizes aspirational goals tied to personal growth, health, and self-improvement. You do not even have to wait for January because any new week, month, or personal milestone can serve as your next reset button."
+    ],
+    "vocab": [
+      {"word": "landmarks", "pt": "marcos (temporais)", "note": "Datas simbólicas como segundas-feiras, aniversários ou virada de mês"},
+      {"word": "willpower", "pt": "força de vontade", "note": "Energia mental para resistir a impulsos e manter o foco"},
+      {"word": "reshape", "pt": "remodelar / transformar", "note": "Mudar a forma como sua mente enxerga passado e futuro"},
+      {"word": "chores", "pt": "tarefas rotineiras", "note": "Obrigações comuns do dia a dia sem impacto na identidade"},
+      {"word": "milestone", "pt": "marco pessoal", "note": "Evento ou data importante que simboliza um novo ciclo"}
+    ],
+    "quiz": [
+      {
+        "question": "How do temporal landmarks like Monday mornings or birthdays help motivate behavior change?",
+        "options": [
+          "They create psychological distance from past mistakes",
+          "They physically increase a person's willpower",
+          "They make routine chores feel more exciting",
+          "They guarantee permanent success without effort"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "Which type of behavior is specifically boosted by the fresh start effect?",
+        "options": [
+          "Aspirational goals tied to personal growth and health",
+          "Routine chores like folding laundry",
+          "Answering everyday work emails",
+          "Shopping for household supplies"
+        ],
+        "correct": 0
+      }
+    ]
+  },
+  {
+    "id": "if-then-plans",
+    "type": "mindset",
+    "title": "If-Then Plans: Turning Good Intentions Into Daily Action",
+    "category": "Mudança de Vida • Psicologia",
+    "level": "B2",
+    "sourceName": "American Psychologist (Peter Gollwitzer)",
+    "sourceUrl": "https://www.prospectivepsych.org/sites/default/files/pictures/Gollwitzer_Implementation-intentions-1999.pdf",
+    "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 960 540'><defs><linearGradient id='g3' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%230B1120'/><stop offset='60%25' stop-color='%23115E59'/><stop offset='100%25' stop-color='%232DD4BF'/></linearGradient></defs><rect width='960' height='540' fill='url(%23g3)'/><rect x='610' y='110' width='130' height='250' rx='65' fill='%23FDE68A' fill-opacity='0.28' stroke='%23FDE047' stroke-width='6'/><path d='M120 450 L320 390 L510 340 L675 310' fill='none' stroke='%23FDE047' stroke-width='10' stroke-linecap='round' stroke-dasharray='22 18'/></svg>",
+    "audioSrc": "audio/if-then-plans.mp3",
+    "paragraphs": [
+      "Most people know what they want to change in their lives, yet good intentions alone rarely survive a busy or stressful week. Psychologist Peter Gollwitzer studied this gap between wanting and doing and developed a simple mental tool called implementation intentions. Instead of setting a vague goal like reading more, you create a concrete if-then plan that links a specific cue to an exact action.",
+      "For example, you might decide that if you finish brewing your morning coffee, then you will study English for fifteen minutes at your desk. By naming the exact moment and place in advance, your brain becomes highly alert to that trigger during the day. When the cue arrives, the planned behavior starts almost automatically without wasting energy on internal debate.",
+      "Decades of research show that if-then plans dramatically raise the odds of following through, especially when self-control feels low. They also work as a shield against predictable obstacles, such as deciding in advance what you will do when you feel tired or distracted. Turning a wish into a clear situational rule is one of the fastest ways to make personal change stick."
+    ],
+    "vocab": [
+      {"word": "vague", "pt": "vago / impreciso", "note": "Meta sem hora, lugar ou gatilho definidos"},
+      {"word": "cue", "pt": "gatilho / sinal", "note": "Situação específica que dispara o comportamento planejado"},
+      {"word": "odds", "pt": "probabilidades / chances", "note": "Chance real de cumprir o que foi combinado consigo mesmo"},
+      {"word": "shield", "pt": "escudo / proteção", "note": "Defesa prévia contra distrações e cansaço previsíveis"},
+      {"word": "stick", "pt": "grudar / se manter firme", "note": "Fazer uma mudança pessoal durar de verdade"}
+    ],
+    "quiz": [
+      {
+        "question": "What does an implementation intention (if-then plan) connect together?",
+        "options": [
+          "A specific situational cue and an exact planned action",
+          "A vague wish and a distant yearly deadline",
+          "A financial reward and a social media post",
+          "Two unrelated habits performed on weekends"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "Why does naming the moment and place in advance make starting easier?",
+        "options": [
+          "The behavior starts almost automatically without internal debate",
+          "It eliminates the need to ever feel tired",
+          "It doubles the number of hours in a day",
+          "It removes all obstacles from your schedule"
+        ],
+        "correct": 0
+      }
+    ]
+  },
+  {
+    "id": "smartphone-brain-drain",
+    "type": "habits",
+    "title": "Brain Drain: Why Your Smartphone Steals Focus Even Turned Off",
+    "category": "Hábitos & Foco • Atenção",
+    "level": "B1/B2",
+    "sourceName": "UT Austin McCombs (Adrian Ward)",
+    "sourceUrl": "https://news.utexas.edu/2017/06/26/the-mere-presence-of-your-smartphone-reduces-brain-power/",
+    "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 960 540'><defs><linearGradient id='g4' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%231E293B'/><stop offset='50%25' stop-color='%230F766E'/><stop offset='100%25' stop-color='%23D97706'/></linearGradient></defs><rect width='960' height='540' fill='url(%23g4)'/><circle cx='300' cy='230' r='130' fill='%23FEF3C7' fill-opacity='0.18'/><rect x='690' y='180' width='80' height='145' rx='14' fill='%230F172A' stroke='%2394A3B8' stroke-width='4' opacity='0.75'/></svg>",
+    "audioSrc": "audio/smartphone-brain-drain.mp3",
+    "paragraphs": [
+      "Many people assume that putting their smartphone face down on a desk on silent mode is enough to protect their concentration. Yet a widely cited study by Adrian Ward and colleagues at the University of Texas at Austin tells a very different story. In experiments with nearly 800 smartphone users, participants completed demanding cognitive tests while their phones were placed on the desk, inside a bag, or in another room.",
+      "The results showed a clear pattern: people who left their phones in another room significantly outperformed those who kept their devices within reach. Even when a phone is switched off, its mere presence quietly drains your brain's available cognitive capacity. Your conscious mind may focus on work, but a hidden part of your attention keeps working to resist checking the screen.",
+      "This subtle mental tax explains why deep reading, studying, and creative thinking feel harder when notifications could appear at any moment. Reclaiming your focus does not require extraordinary willpower when you redesign your physical environment instead. Simply moving your phone into another room during study sessions immediately frees up mental bandwidth for meaningful progress."
+    ],
+    "vocab": [
+      {"word": "outperformed", "pt": "superaram em desempenho", "note": "Tiveram notas claramente melhores nos testes cognitivos"},
+      {"word": "mere", "pt": "simples / mera", "note": "Apenas a presença física do aparelho já causa impacto"},
+      {"word": "drains", "pt": "drena / consome", "note": "Esgota silenciosamente parte da capacidade mental disponível"},
+      {"word": "subtle", "pt": "sutil / discreto", "note": "Efeito difícil de perceber conscientemente, mas real"},
+      {"word": "bandwidth", "pt": "capacidade mental", "note": "Energia cognitiva livre para aprendizado e foco profundo"}
+    ],
+    "quiz": [
+      {
+        "question": "Which group performed best on the demanding cognitive tests in Adrian Ward's study?",
+        "options": [
+          "Participants who left their smartphones in another room",
+          "Participants who placed their phones face down on the desk",
+          "Participants who kept their phones in their pocket",
+          "All three groups scored exactly the same"
+        ],
+        "correct": 0
+      },
+      {
+        "question": "Why does a smartphone reduce cognitive capacity even when it is turned off?",
+        "options": [
+          "Part of your attention uses mental resources to resist checking it",
+          "It emits sound waves that disturb concentration",
+          "It slows down nearby computers on the same desk",
+          "It prevents people from reading printed books"
+        ],
+        "correct": 0
+      }
+    ]
+  }
+]
